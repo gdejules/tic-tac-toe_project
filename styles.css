@@ -1,0 +1,15 @@
+html {
+  background-color: #e5e5f7;
+  opacity: 0.8;
+  background: repeating-linear-gradient(
+    135deg,
+    #e5e5f7 0px,
+    #e5e5f7 20px,
+    #444cf7 20px,
+    #444cf7 22px,
+    #e5e5f7 22px,
+    #e5e5f7 42px,
+    #22d1ee 42px,
+    #22d1ee 44px
+  );
+}
