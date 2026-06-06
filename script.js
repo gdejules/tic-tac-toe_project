@@ -19,17 +19,11 @@ function Gameboard() {
 
   // method to mark the grid
   const markGrid = (player, column, row) => {
-    // determine available grid(s)
-    // const availableGrids = board
-    //   .filter((column) => column[row].getValue === 0)
-    //   .map((column) => column[row]);
-
-    // exit if no grid available
-    // if (!availableGrids.length) return;
-
+    // check if there is an empty grid
     if (!board[column][row]) {
       return;
     } else {
+      // fill the grid value with mark if empty
       board[column][row] = player.mark;
     }
   };
@@ -40,30 +34,30 @@ function Gameboard() {
 // function to update grid
 
 // function to create players
-/*
 function Players(mark) {
-  // const playerOne = () => {
-  //   const mark = "X";
-  //   let score = 0;
-  // };
-
-  // const playerTwo = () => {
-  //   const mark = "O";
-  //   let score = 0;
-  // };
-  const man;
-  const bot;
+  // create object for the two players
+  const human = () => {
+    const mark = "";
+    const score = 0;
+  };
+  const bot = () => {
+    const mark = "";
+    const score = 0;
+  };
 
   if (mark.toLowercase() === "x") {
-    man = playerOne;
-    const bot = playerTwo;
+    human.mark = "X";
+    bot.mark = "O";
   }
   if (mark.toLowercase() === "o") {
-    const man = playerTwo;
-    const bot = playerOne;
+    human.mark = "O";
+    bot.mark = "X";
   } else {
     console.log("Please enter 'X' or 'O' key only!");
   }
-} */
+
+  return { human, bot };
+}
 
 // function to control the game
+function Gameflow() {}
