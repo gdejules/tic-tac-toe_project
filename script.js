@@ -20,8 +20,7 @@ function Gameboard() {
   // method to mark the grid
   const markGrid = (human, row, column) => {
     // check if there is an empty grid
-    if (board[row][column].getValue() !== "0") {
-      console.log(board[row][column].getValue());
+    if (board[row][column].getValue() != "0") {
       console.log("The grid already taken, choose another grid!");
     } else {
       // fill the grid value with mark if empty
@@ -29,20 +28,24 @@ function Gameboard() {
     }
   };
 
-  // board array with value only
-  const boardWithMarks = board.map((row) => row.map((grid) => grid.getValue()));
-
   // method to mark the grid for bot player
   const botMarkGrid = (bot) => {
-    const rowIndex = boardWithMarks.findIndex((row) => row.includes("0"));
-    const colIndex = boardWithMarks[rowIndex].findIndex((col) =>
-      col.includes("0"),
-    );
-
-    board[rowIndex][colIndex].addMark(bot);
+    for (let i = 0; i < rows; i++) {
+      for (let j = 0; j < columns; j++) {
+        if (board[i][j].getValue() == "0") {
+          board[i][j].addMark(bot);
+          return;
+        }
+      }
+    }
   };
 
-  const displayBoard = () => boardWithMarks;
+  const displayBoard = () => {
+    const boardWithMarks = board.map((row) =>
+      row.map((grid) => grid.getValue()),
+    );
+    console.log(boardWithMarks);
+  };
 
   return { getBoard, markGrid, botMarkGrid, displayBoard };
 }
