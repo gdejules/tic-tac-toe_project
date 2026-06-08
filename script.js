@@ -45,6 +45,7 @@ function Gameboard() {
       row.map((grid) => grid.getValue()),
     );
     console.log(boardWithMarks);
+    return boardWithMarks;
   };
 
   return { getBoard, markGrid, botMarkGrid, displayBoard };
@@ -164,29 +165,18 @@ function Gameflow() {
       ],
     ];
 
-    const matchingX = (board) => {
-      const matchingArr = [];
-      for (let row = 0; row < board.length; row++) {
-        for (let col = 0; col < board[row].length; col++) {
-          if (board[row][col] === "X") {
-            matchingArr.push({ row, col });
-          }
-        }
-      }
-      return matchingArr;
-    };
+    const hasWin = (boardState, mark) =>
+      winPattern.some((pattern) =>
+        pattern.every(({ row, col }) => boardState[row][col] === mark),
+      );
 
-    const matchingO = (board) => {
-      const matchingArr = [];
-      for (let row = 0; row < board.length; row++) {
-        for (let col = 0; col < board[row].length; col++) {
-          if (board[row][col] === "O") {
-            matchingArr.push({ row, col });
-          }
-        }
-      }
-      return matchingArr;
-    };
+    return { winPattern, hasWin };
+  };
+
+  const getWinner = (boardState) => {
+    if (winCondition().hasWin(boardState, "X")) return "X";
+    if (winCondition().hasWin(boardState, "O")) return "O";
+    return null;
   };
 
   // start the game
@@ -217,73 +207,71 @@ function Gameflow() {
       board.botMarkGrid(players[1]);
 
       switchPlayer();
-      board.displayBoard();
+      const currentBoard = board.displayBoard();
+      const winner = getWinner(currentBoard);
 
-      winCondition();
       // win status checking
-      if (board.displayBoard().includes("0")) {
-        if (winPattern.some(matchingX)) {
+      if (currentBoard.some((row) => row.some((grid) => grid === "0"))) {
+        if (winner === "X") {
           console.log("X win");
           players[0].score += 1;
-        } else if (winPattern.some(matchingO)) {
+        } else if (winner === "O") {
           console.log("O win");
           players[1].score += 1;
         } else {
+          console.log(`${getActivePlayer().mark} turn`);
+          console.log("Choose your grid (type 'playRound(row, column)')");
           return;
         }
-      } else if (!board.displayBoard().includes("0")) {
-        if (winPattern.some(matchingX)) {
+      } else {
+        if (winner === "X") {
           console.log("X win");
           players[0].score += 1;
-        } else if (winPattern.some(matchingO)) {
+        } else if (winner === "O") {
           console.log("O win");
           players[1].score += 1;
         } else {
           console.log("Draw");
         }
       }
-
-      console.log(`${getActivePlayer().mark} turn`);
-      console.log("Choose your grid (type 'playRound(row, column)')");
     } else {
       board.markGrid(players[1], row, column);
 
       switchPlayer();
-      board.displayBoard();
+      const currentBoard = board.displayBoard();
+      const winner = getWinner(currentBoard);
 
-      winCondition();
       // win status checking
-      if (board.includes("0")) {
-        if (winPattern.some(matchingX)) {
+      if (currentBoard.some((row) => row.some((grid) => grid === "0"))) {
+        if (winner === "X") {
           console.log("X win");
           players[0].score += 1;
-        } else if (winPattern.some(matchingO)) {
+        } else if (winner === "O") {
           console.log("O win");
           players[1].score += 1;
         } else {
+          console.log(`${getActivePlayer().mark} turn`);
+
+          board.botMarkGrid(players[0]);
+
+          switchPlayer();
+          board.displayBoard();
+          console.log(`${getActivePlayer().mark} turn`);
+
+          console.log("Choose your grid (type 'playRound(row, column)')");
           return;
         }
-      } else if (!board.includes("0")) {
-        if (winPattern.some(matchingX)) {
+      } else {
+        if (winner === "X") {
           console.log("X win");
           players[0].score += 1;
-        } else if (winPattern.some(matchingO)) {
+        } else if (winner === "O") {
           console.log("O win");
           players[1].score += 1;
         } else {
           console.log("Draw");
         }
       }
-
-      console.log(`${getActivePlayer().mark} turn`);
-
-      board.botMarkGrid(players[0]);
-
-      switchPlayer();
-      board.displayBoard();
-      console.log(`${getActivePlayer().mark} turn`);
-
-      console.log("Choose your grid (type 'playRound(row, column)')");
     }
 
     displayScore();
