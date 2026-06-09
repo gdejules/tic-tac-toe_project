@@ -347,24 +347,27 @@ function ScreenController() {
       const token = document.querySelectorAll('[data-button="token"]');
       console.log("score clicked");
       const xBtn = e.target.closest('[data-action="X"]');
+      const oBtn = e.target.closest('[data-action="O"]');
+
       if (xBtn) {
         console.log("X clicked");
         xBtn.classList.add("is-clicked");
         game.choose("x");
         game.textDisplay =
           "X turn. Start the game by choosing one of the grids";
-        token.disabled = true;
-        return;
+        textDisplay.textContent = `${game.textDisplay}`;
+        // this.disabled = true;
+        // oBtn.disabled = true;
       }
 
-      const oBtn = e.target.closest('[data-action="O"]');
       if (oBtn) {
         console.log("O clicked");
         oBtn.classList.add("is-clicked");
         game.choose("o");
-        game.textDisplay = "O turn";
-        token.disabled = true;
-        return;
+        game.textDisplay = "X turn";
+        textDisplay.textContent = `${game.textDisplay}`;
+        // this.disabled = true;
+        // xBtn.disabled = true;
       }
     });
   };
