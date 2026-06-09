@@ -284,8 +284,6 @@ function Gameflow() {
 // object to handle display/DOM logic
 function ScreenController() {
   const body = document.querySelector("body");
-  // const container = body.createElement("div");
-  // container.className = "container";
   const container = document.querySelector("#container");
   const scoreBoard = document.createElement("div");
   scoreBoard.className = "score";
@@ -319,6 +317,7 @@ function ScreenController() {
     // create grid items
     for (let i = 1; i <= totalItems; i++) {
       let item = document.createElement("button");
+      item.className = `grid${i}`;
       item.style.backgroundColor = "aliceblue";
       item.style.height = "100px";
       item.style.border = "none";
@@ -332,14 +331,42 @@ function ScreenController() {
     // create X and O token button
     const xBtn = document.createElement("button");
     xBtn.textContent = `${players[0].mark} - ${players[0].score}`;
-    xBtn.className = "token-button";
+    xBtn.setAttribute("data-action", "X");
+    xBtn.setAttribute("data-button", "token");
     const oBtn = document.createElement("button");
     oBtn.textContent = `${players[1].mark} - ${players[1].score}`;
-    oBtn.className = "token-button";
+    oBtn.setAttribute("data-action", "O");
+    oBtn.setAttribute("data-button", "token");
 
     // add token buttons to scoreboard
     scoreBoard.appendChild(xBtn);
     scoreBoard.appendChild(oBtn);
+
+    // add event listener to token buttons
+    container.addEventListener("click", (e) => {
+      const token = document.querySelectorAll('[data-button="token"]');
+      console.log("score clicked");
+      const xBtn = e.target.closest('[data-action="X"]');
+      if (xBtn) {
+        console.log("X clicked");
+        xBtn.classList.add("is-clicked");
+        game.choose("x");
+        game.textDisplay =
+          "X turn. Start the game by choosing one of the grids";
+        token.disabled = true;
+        return;
+      }
+
+      const oBtn = e.target.closest('[data-action="O"]');
+      if (oBtn) {
+        console.log("O clicked");
+        oBtn.classList.add("is-clicked");
+        game.choose("o");
+        game.textDisplay = "O turn";
+        token.disabled = true;
+        return;
+      }
+    });
   };
 
   container.appendChild(scoreBoard);
