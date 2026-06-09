@@ -68,6 +68,7 @@ function Grid() {
 function Gameflow() {
   // initiate board
   const board = Gameboard();
+  let textDisplay = "Choose X or O to start the game";
 
   // choosing mark or place "X" on the grid to start play
   console.log("Choose mark X or O before starting to play (Type choose(mark))");
@@ -277,7 +278,7 @@ function Gameflow() {
     displayScore();
   };
 
-  return { choose, startGame, playRound };
+  return { textDisplay, players, choose, startGame, playRound };
 }
 
 // object to handle display/DOM logic
@@ -288,13 +289,18 @@ function ScreenController() {
   const container = document.querySelector("#container");
   const scoreBoard = document.createElement("div");
   scoreBoard.className = "score";
-  const turnDisplay = document.createElement("div");
-  turnDisplay.className = "player-turn";
+  const textDisplay = document.createElement("div");
+  textDisplay.className = "text-display";
   const boardDisplay = document.createElement("div");
   boardDisplay.className = "game-board";
   const winnerDisplay = document.createElement("div");
   winnerDisplay.className = "announcement";
   winnerDisplay.setAttribute("data-status", "hidden");
+
+  // initiate game flow
+  const game = Gameflow();
+  const players = game.players;
+  textDisplay.textContent = `${game.textDisplay}`;
 
   // create UI for the board
   const makeBoard = () => {
@@ -318,17 +324,31 @@ function ScreenController() {
       item.style.border = "none";
       boardDisplay.appendChild(item);
     }
-    // return boardDisplay;
+
+    // set score board display
+    scoreBoard.style.display = "flex";
+    scoreBoard.style.gap = "24px";
+
+    // create X and O token button
+    const xBtn = document.createElement("button");
+    xBtn.textContent = `${players[0].mark} - ${players[0].score}`;
+    xBtn.className = "token-button";
+    const oBtn = document.createElement("button");
+    oBtn.textContent = `${players[1].mark} - ${players[1].score}`;
+    oBtn.className = "token-button";
+
+    // add token buttons to scoreboard
+    scoreBoard.appendChild(xBtn);
+    scoreBoard.appendChild(oBtn);
   };
 
   container.appendChild(scoreBoard);
-  container.appendChild(turnDisplay);
+  container.appendChild(textDisplay);
   container.appendChild(boardDisplay);
   container.appendChild(winnerDisplay);
 
-  return { scoreBoard, turnDisplay, boardDisplay, winnerDisplay, makeBoard };
+  return { scoreBoard, textDisplay, boardDisplay, winnerDisplay, makeBoard };
 }
-const game = Gameflow();
 
 const gameBoard = ScreenController();
 gameBoard.makeBoard();
