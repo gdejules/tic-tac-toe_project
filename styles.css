@@ -57,3 +57,8 @@ div[data-status="hidden"] {
   font-weight: 700;
   background-color: #f1f2f5;
 }
+
+.token-button:hover {
+  background-color: white;
+  border-bottom: 2px solid navy;
+}
