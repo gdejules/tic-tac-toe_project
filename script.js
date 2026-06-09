@@ -307,7 +307,8 @@ function ScreenController() {
     boardDisplay.style.gridTemplateRows = `repeat(3, 1fr)`;
     boardDisplay.style.gap = "4px";
     boardDisplay.style.backgroundColor = "lightgray";
-    boardDisplay.style.height = "min-content";
+    boardDisplay.style.width = "308px";
+    boardDisplay.style.height = "308px";
 
     // create grid items
     for (let i = 1; i <= totalItems; i++) {
