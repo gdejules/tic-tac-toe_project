@@ -280,4 +280,54 @@ function Gameflow() {
   return { choose, startGame, playRound };
 }
 
+// object to handle display/DOM logic
+function ScreenController() {
+  const body = document.querySelector("body");
+  // const container = body.createElement("div");
+  // container.className = "container";
+  const container = document.querySelector("#container");
+  const scoreBoard = document.createElement("div");
+  scoreBoard.className = "score";
+  const turnDisplay = document.createElement("div");
+  turnDisplay.className = "player-turn";
+  const boardDisplay = document.createElement("div");
+  boardDisplay.className = "game-board";
+  const winnerDisplay = document.createElement("div");
+  winnerDisplay.className = "announcement";
+  winnerDisplay.setAttribute("data-status", "hidden");
+
+  // create UI for the board
+  const makeBoard = () => {
+    // set number of box grid for the board
+    const totalItems = 9;
+
+    // set board styling
+    boardDisplay.style.display = "grid";
+    boardDisplay.style.gridTemplateColumns = `repeat(3, 1fr)`;
+    boardDisplay.style.gridTemplateRows = `repeat(3, 1fr)`;
+    boardDisplay.style.gap = "4px";
+    boardDisplay.style.backgroundColor = "lightgray";
+    boardDisplay.style.height = "min-content";
+
+    // create grid items
+    for (let i = 1; i <= totalItems; i++) {
+      let item = document.createElement("button");
+      item.style.backgroundColor = "aliceblue";
+      item.style.height = "100px";
+      item.style.border = "none";
+      boardDisplay.appendChild(item);
+    }
+    // return boardDisplay;
+  };
+
+  container.appendChild(scoreBoard);
+  container.appendChild(turnDisplay);
+  container.appendChild(boardDisplay);
+  container.appendChild(winnerDisplay);
+
+  return { scoreBoard, turnDisplay, boardDisplay, winnerDisplay, makeBoard };
+}
 const game = Gameflow();
+
+const gameBoard = ScreenController();
+gameBoard.makeBoard();
