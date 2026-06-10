@@ -298,10 +298,29 @@ function ScreenController() {
   // initiate game flow
   const game = Gameflow();
   const players = game.players;
-  textDisplay.textContent = `${game.textDisplay}`;
+
+  // set score board display
+  scoreBoard.style.display = "flex";
+  scoreBoard.style.gap = "24px";
+
+  // create X and O token button
+  const xBtn = document.createElement("button");
+  xBtn.textContent = `${players[0].mark} - ${players[0].score}`;
+  xBtn.setAttribute("id", "btnX");
+  xBtn.setAttribute("data-button", "tokenX");
+  const oBtn = document.createElement("button");
+  oBtn.textContent = `${players[1].mark} - ${players[1].score}`;
+  oBtn.setAttribute("id", "btnO");
+  oBtn.setAttribute("data-button", "tokenO");
+
+  // add token buttons to scoreboard
+  scoreBoard.appendChild(xBtn);
+  scoreBoard.appendChild(oBtn);
 
   // create UI for the board
-  const makeBoard = () => {
+  const updateBoard = () => {
+    textDisplay.textContent = `${game.textDisplay}`;
+
     // set number of box grid for the board
     const totalItems = 9;
 
@@ -324,30 +343,15 @@ function ScreenController() {
       boardDisplay.appendChild(item);
     }
 
-    // set score board display
-    scoreBoard.style.display = "flex";
-    scoreBoard.style.gap = "24px";
-
-    // create X and O token button
-    const xBtn = document.createElement("button");
-    xBtn.textContent = `${players[0].mark} - ${players[0].score}`;
-    xBtn.setAttribute("data-action", "X");
-    xBtn.setAttribute("data-button", "token");
-    const oBtn = document.createElement("button");
-    oBtn.textContent = `${players[1].mark} - ${players[1].score}`;
-    oBtn.setAttribute("data-action", "O");
-    oBtn.setAttribute("data-button", "token");
-
-    // add token buttons to scoreboard
-    scoreBoard.appendChild(xBtn);
-    scoreBoard.appendChild(oBtn);
+    const btnX = document.getElementById("btnX");
+    const btnO = document.getElementById("btnO");
+    let chosenToken = null;
+    let didPlayerWin = false;
 
     // add event listener to token buttons
     container.addEventListener("click", (e) => {
-      const token = document.querySelectorAll('[data-button="token"]');
-      console.log("score clicked");
-      const xBtn = e.target.closest('[data-action="X"]');
-      const oBtn = e.target.closest('[data-action="O"]');
+      const xBtn = e.target.closest('[data-button="tokenX"]');
+      const oBtn = e.target.closest('[data-button="tokenO"]');
 
       if (xBtn) {
         console.log("X clicked");
@@ -356,8 +360,6 @@ function ScreenController() {
         game.textDisplay =
           "X turn. Start the game by choosing one of the grids";
         textDisplay.textContent = `${game.textDisplay}`;
-        // this.disabled = true;
-        // oBtn.disabled = true;
       }
 
       if (oBtn) {
@@ -366,9 +368,10 @@ function ScreenController() {
         game.choose("o");
         game.textDisplay = "X turn";
         textDisplay.textContent = `${game.textDisplay}`;
-        // this.disabled = true;
-        // xBtn.disabled = true;
       }
+
+      btnX.disabled = true;
+      btnO.disabled = true;
     });
   };
 
@@ -377,8 +380,8 @@ function ScreenController() {
   container.appendChild(boardDisplay);
   container.appendChild(winnerDisplay);
 
-  return { scoreBoard, textDisplay, boardDisplay, winnerDisplay, makeBoard };
+  return { scoreBoard, textDisplay, boardDisplay, winnerDisplay, updateBoard };
 }
 
 const gameBoard = ScreenController();
-gameBoard.makeBoard();
+gameBoard.updateBoard();

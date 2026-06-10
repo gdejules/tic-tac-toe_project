@@ -45,7 +45,8 @@ div[data-status="hidden"] {
   display: none;
 }
 
-[data-button="token"] {
+[data-button="tokenX"],
+[data-button="tokenO"] {
   width: 200px;
   height: max-content;
   padding-block: 8px;
@@ -58,12 +59,18 @@ div[data-status="hidden"] {
   background-color: white;
 }
 
-[data-button="token"]:hover {
+[data-button="tokenX"]:hover,
+[data-button="tokenO"]:hover {
   background-color: #f1f2f5;
   border-bottom: 2px solid navy;
 }
 
-.is-clicked {
+button.is-clicked {
   background-color: white;
   border-bottom: 2px solid navy;
+}
+
+button:disabled {
+  background-color: white;
+  color: black;
 }
