@@ -368,7 +368,8 @@ function ScreenController() {
         game.choose("o");
         textDisplay.textContent = "X turn (computer)";
         game.startGame();
-        handlerBoardClick();
+        handlerBoardBot();
+        textDisplay.textContent = "O turn";
       }
 
       btnX.disabled = true;
@@ -378,7 +379,7 @@ function ScreenController() {
     });
   };
 
-  const handlerBoardClick = () => {
+  const handlerBoardBot = () => {
     let displayBoard = game.board.displayBoard();
     console.table(displayBoard);
     let col = 1;
@@ -391,6 +392,20 @@ function ScreenController() {
           console.log(displayBoard[i][j]);
           console.log(grid);
           col = col + 1;
+
+          grid.animate(
+            [
+              // Keyframes: Starting state to ending state
+              { opacity: 0, transform: "translateY(20px)" },
+              { opacity: 1, transform: "translateY(0px)" },
+            ],
+            {
+              // Timing Options
+              duration: 800, // Duration in milliseconds
+              easing: "ease-out", // Acceleration curve
+              fill: "forwards", // Keeps the ending state styles after finishing
+            },
+          );
         }
       }
     }
