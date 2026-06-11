@@ -68,7 +68,6 @@ function Grid() {
 function Gameflow() {
   // initiate board
   const board = Gameboard();
-  let textDisplay = "Choose X or O to start the game";
 
   // choosing mark or place "X" on the grid to start play
   console.log("Choose mark X or O before starting to play (Type choose(mark))");
@@ -278,7 +277,7 @@ function Gameflow() {
     displayScore();
   };
 
-  return { textDisplay, players, choose, startGame, playRound };
+  return { players, choose, startGame, playRound };
 }
 
 // object to handle display/DOM logic
@@ -319,7 +318,7 @@ function ScreenController() {
 
   // create UI for the board
   const updateBoard = () => {
-    textDisplay.textContent = `${game.textDisplay}`;
+    textDisplay.textContent = "Choose X or O to start the game";
 
     // set number of box grid for the board
     const totalItems = 9;
@@ -357,17 +356,15 @@ function ScreenController() {
         console.log("X clicked");
         xBtn.classList.add("is-clicked");
         game.choose("x");
-        game.textDisplay =
+        textDisplay.textContent =
           "X turn. Start the game by choosing one of the grids";
-        textDisplay.textContent = `${game.textDisplay}`;
       }
 
       if (oBtn) {
         console.log("O clicked");
         oBtn.classList.add("is-clicked");
         game.choose("o");
-        game.textDisplay = "X turn";
-        textDisplay.textContent = `${game.textDisplay}`;
+        textDisplay.textContent = "X turn";
       }
 
       btnX.disabled = true;
