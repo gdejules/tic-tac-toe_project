@@ -277,7 +277,7 @@ function Gameflow() {
     displayScore();
   };
 
-  return { players, choose, startGame, playRound };
+  return { board, players, choose, startGame, playRound };
 }
 
 // object to handle display/DOM logic
@@ -354,6 +354,7 @@ function ScreenController() {
 
       if (xBtn) {
         console.log("X clicked");
+        chosenToken = "X";
         xBtn.classList.add("is-clicked");
         game.choose("x");
         textDisplay.textContent =
@@ -362,14 +363,37 @@ function ScreenController() {
 
       if (oBtn) {
         console.log("O clicked");
+        chosenToken = "O";
         oBtn.classList.add("is-clicked");
         game.choose("o");
-        textDisplay.textContent = "X turn";
+        textDisplay.textContent = "X turn (computer)";
+        game.startGame();
+        handlerBoardClick();
       }
 
       btnX.disabled = true;
       btnO.disabled = true;
+
+      // return chosenToken;
     });
+  };
+
+  const handlerBoardClick = () => {
+    let displayBoard = game.board.displayBoard();
+    console.table(displayBoard);
+    let col = 1;
+
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        let grid = document.querySelector(`.grid${col}`);
+        if (displayBoard[i][j] !== "0") {
+          grid.textContent = displayBoard[i][j];
+          console.log(displayBoard[i][j]);
+          console.log(grid);
+          col = col + 1;
+        }
+      }
+    }
   };
 
   container.appendChild(scoreBoard);
