@@ -22,10 +22,12 @@ function Gameboard() {
     // check if there is an empty grid
     if (board[row][column].getValue() != "0") {
       console.log("The grid already taken, choose another grid!");
-    } else {
-      // fill the grid value with mark if empty
-      board[row][column].addMark(human);
+      return false;
     }
+
+    // fill the grid value with mark if empty
+    board[row][column].addMark(human);
+    return true;
   };
 
   // method to mark the grid for bot player
@@ -198,7 +200,8 @@ function Gameflow() {
   // round of play
   const playRound = (row, column) => {
     if (players[0].type === "human") {
-      board.markGrid(players[0], row, column);
+      const moved = board.markGrid(players[0], row, column);
+      if (!moved) return;
 
       switchPlayer();
       board.displayBoard();
@@ -235,7 +238,8 @@ function Gameflow() {
         }
       }
     } else {
-      board.markGrid(players[1], row, column);
+      const moved = board.markGrid(players[1], row, column);
+      if (!moved) return;
 
       switchPlayer();
       const currentBoard = board.displayBoard();
@@ -277,7 +281,15 @@ function Gameflow() {
     displayScore();
   };
 
-  return { board, players, choose, startGame, playRound };
+  return {
+    board,
+    players,
+    choose,
+    startGame,
+    getActivePlayer,
+    playRound,
+    getWinner,
+  };
 }
 
 // object to handle display/DOM logic
@@ -292,7 +304,7 @@ function ScreenController() {
   boardDisplay.className = "game-board";
   const winnerDisplay = document.createElement("div");
   winnerDisplay.className = "announcement";
-  winnerDisplay.setAttribute("data-status", "hidden");
+  winnerDisplay.hidden = true;
 
   // initiate game flow
   const game = Gameflow();
@@ -311,6 +323,10 @@ function ScreenController() {
   oBtn.textContent = `${players[1].mark} - ${players[1].score}`;
   oBtn.setAttribute("id", "btnO");
   oBtn.setAttribute("data-button", "tokenO");
+
+  let chosenToken = null;
+  let row = null;
+  let col = null;
 
   // add token buttons to scoreboard
   scoreBoard.appendChild(xBtn);
@@ -335,7 +351,8 @@ function ScreenController() {
     // create grid items
     for (let i = 1; i <= totalItems; i++) {
       let item = document.createElement("button");
-      item.className = `grid${i}`;
+      item.id = `grid-${i}`;
+      item.className = "grid-button";
       item.style.backgroundColor = "aliceblue";
       item.style.height = "100px";
       item.style.border = "none";
@@ -344,13 +361,22 @@ function ScreenController() {
 
     const btnX = document.getElementById("btnX");
     const btnO = document.getElementById("btnO");
-    let chosenToken = null;
-    let didPlayerWin = false;
+
+    // let didPlayerWin = false;
 
     // add event listener to token buttons
     container.addEventListener("click", (e) => {
       const xBtn = e.target.closest('[data-button="tokenX"]');
       const oBtn = e.target.closest('[data-button="tokenO"]');
+      const oneBtn = e.target.closest("#grid-1");
+      const twoBtn = e.target.closest("#grid-2");
+      const threeBtn = e.target.closest("#grid-3");
+      const fourBtn = e.target.closest("#grid-4");
+      const fiveBtn = e.target.closest("#grid-5");
+      const sixBtn = e.target.closest("#grid-6");
+      const sevenBtn = e.target.closest("#grid-7");
+      const eightBtn = e.target.closest("#grid-8");
+      const nineBtn = e.target.closest("#grid-9");
 
       if (xBtn) {
         console.log("X clicked");
@@ -368,45 +394,132 @@ function ScreenController() {
         game.choose("o");
         textDisplay.textContent = "X turn (computer)";
         game.startGame();
-        handlerBoardBot();
+        handlerBoardPrint();
         textDisplay.textContent = "O turn";
       }
 
       btnX.disabled = true;
       btnO.disabled = true;
 
-      // return chosenToken;
+      if (oneBtn) {
+        row = 0;
+        col = 0;
+        handlerBoardClick(oneBtn);
+      }
+
+      if (twoBtn) {
+        row = 0;
+        col = 1;
+        handlerBoardClick(twoBtn);
+      }
+
+      if (threeBtn) {
+        row = 0;
+        col = 2;
+        handlerBoardClick(threeBtn);
+      }
+
+      if (fourBtn) {
+        row = 1;
+        col = 0;
+        handlerBoardClick(fourBtn);
+      }
+
+      if (fiveBtn) {
+        row = 1;
+        col = 1;
+        handlerBoardClick(fiveBtn);
+      }
+
+      if (sixBtn) {
+        row = 1;
+        col = 2;
+        handlerBoardClick(sixBtn);
+      }
+
+      if (sevenBtn) {
+        row = 2;
+        col = 0;
+        handlerBoardClick(sevenBtn);
+      }
+
+      if (eightBtn) {
+        row = 2;
+        col = 1;
+        handlerBoardClick(eightBtn);
+      }
+
+      if (nineBtn) {
+        row = 2;
+        col = 2;
+        handlerBoardClick(nineBtn);
+      }
     });
   };
 
-  const handlerBoardBot = () => {
+  const handlerBoardPrint = () => {
     let displayBoard = game.board.displayBoard();
     console.table(displayBoard);
     let col = 1;
 
     for (let i = 0; i < 3; i++) {
       for (let j = 0; j < 3; j++) {
-        let grid = document.querySelector(`.grid${col}`);
-        if (displayBoard[i][j] !== "0") {
-          grid.textContent = displayBoard[i][j];
-          console.log(displayBoard[i][j]);
-          console.log(grid);
-          col = col + 1;
+        let grid = document.querySelector(`#grid-${col}`);
+        const value = displayBoard[i][j];
+        grid.textContent = value !== "0" ? value : "";
+        grid.disabled = value !== "0";
+        grid.classList.toggle("is-clicked", value !== "0");
 
+        if (value !== "0") {
           grid.animate(
             [
-              // Keyframes: Starting state to ending state
               { opacity: 0, transform: "translateY(20px)" },
               { opacity: 1, transform: "translateY(0px)" },
             ],
             {
-              // Timing Options
-              duration: 800, // Duration in milliseconds
-              easing: "ease-out", // Acceleration curve
-              fill: "forwards", // Keeps the ending state styles after finishing
+              duration: 800,
+              easing: "ease-out",
+              fill: "forwards",
             },
           );
         }
+
+        col = col + 1;
+      }
+    }
+  };
+
+  const handlerBoardClick = (button) => {
+    const boardBtns = document.querySelectorAll(".grid-button");
+
+    if (chosenToken === null) {
+      return;
+    } else if (
+      chosenToken !== null &&
+      button.classList.contains("is-clicked")
+    ) {
+      return;
+    } else {
+      const previousText = button.textContent;
+      game.playRound(row, col);
+      handlerBoardPrint();
+
+      if (button.textContent !== previousText && button.textContent !== "") {
+        button.classList.add("is-clicked");
+      }
+
+      const currentBoard = game.board.displayBoard();
+      const winner = game.getWinner(currentBoard);
+
+      if (winner !== null) {
+        boardBtns.forEach((button) => {
+          button.disabled = true;
+        });
+        textDisplay.textContent = "Game over";
+        winnerDisplay.hidden = false;
+        winnerDisplay.textContent = winner === "X" ? "X win!" : "O win!";
+      } else {
+        textDisplay.textContent = `${game.getActivePlayer().mark} turn`;
       }
     }
   };
