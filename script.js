@@ -518,6 +518,8 @@ function ScreenController() {
         textDisplay.textContent = "Game over";
         winnerDisplay.hidden = false;
         winnerDisplay.textContent = winner === "X" ? "X win!" : "O win!";
+        xBtn.textContent = `${players[0].mark} - ${players[0].score}`;
+        oBtn.textContent = `${players[1].mark} - ${players[1].score}`;
       } else {
         textDisplay.textContent = `${game.getActivePlayer().mark} turn`;
       }
