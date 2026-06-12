@@ -554,6 +554,56 @@ function ScreenController() {
     }
   };
 
+  const handlerRestart = (restartButton) => {
+    const boardBtns = document.querySelectorAll(".grid-button");
+    let displayBoard = game.board.displayBoard();
+
+    boardBtns.forEach((button) => {
+      button.disabled = false;
+
+      if (button.hasAttribute("is-clicked")) {
+        button.classList.toggle("is-clicked");
+      }
+    });
+
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        displayBoard[i][j] = "0";
+      }
+    }
+
+    // handlerBoardPrint();
+
+    players[0].type = "";
+    players[1].type = "";
+    endOfGameContents.style.visibility = "hidden";
+    chosenToken === null;
+    btnX.disabled = false;
+    btnO.disabled = false;
+    if (restartButton === restartGame) {
+      players[0].score = 0;
+      players[1].score = 0;
+      xBtn.textContent = `${players[0].mark} - ${players[0].score}`;
+      oBtn.textContent = `${players[1].mark} - ${players[1].score}`;
+    }
+  };
+
+  endOfGameContents.addEventListener("click", (e) => {
+    const restartGame = e.target.closest(".restart-game");
+    const restartSession = e.target.closest(".restart-session");
+
+    if (restartGame) {
+      handlerRestart(restartGame);
+    }
+
+    if (restartSession) {
+      handlerRestart(restartSession);
+    }
+  });
+
+  // restartSession.addEventListener("click", handlerRestart(restartSession));
+  // restartGame.addEventListener("click", handlerRestart(restartGame));
+
   container.appendChild(scoreBoard);
   container.appendChild(textDisplay);
   container.appendChild(boardDisplay);
