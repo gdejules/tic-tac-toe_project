@@ -50,7 +50,15 @@ function Gameboard() {
     return boardWithMarks;
   };
 
-  return { getBoard, markGrid, botMarkGrid, displayBoard };
+  const resetBoard = () => {
+    for (let i = 0; i < rows; i++) {
+      for (let j = 0; j < columns; j++) {
+        board[i][j] = Grid();
+      }
+    }
+  };
+
+  return { getBoard, markGrid, botMarkGrid, displayBoard, resetBoard };
 }
 
 // function to update grid
@@ -291,6 +299,10 @@ function Gameflow() {
     displayScore();
   };
 
+  const reset = () => {
+    activePlayer = players[0];
+  };
+
   return {
     board,
     players,
@@ -299,6 +311,7 @@ function Gameflow() {
     getActivePlayer,
     playRound,
     getWinner,
+    reset,
   };
 }
 
@@ -556,31 +569,28 @@ function ScreenController() {
 
   const handlerRestart = (restartButton) => {
     const boardBtns = document.querySelectorAll(".grid-button");
-    let displayBoard = game.board.displayBoard();
 
     boardBtns.forEach((button) => {
       button.disabled = false;
-
-      if (button.hasAttribute("is-clicked")) {
-        button.classList.toggle("is-clicked");
-      }
+      button.classList.remove("is-clicked");
     });
 
-    for (let i = 0; i < 3; i++) {
-      for (let j = 0; j < 3; j++) {
-        displayBoard[i][j] = "0";
-      }
-    }
-
-    // handlerBoardPrint();
+    game.board.resetBoard();
+    handlerBoardPrint();
 
     players[0].type = "";
     players[1].type = "";
+    game.reset();
     endOfGameContents.style.visibility = "hidden";
-    chosenToken === null;
+    winnerDisplay.textContent = "";
+    chosenToken = null;
     btnX.disabled = false;
     btnO.disabled = false;
-    if (restartButton === restartGame) {
+    xBtn.classList.remove("is-clicked");
+    oBtn.classList.remove("is-clicked");
+    textDisplay.textContent = "Choose X or O to start the game";
+
+    if (restartButton && restartButton.classList.contains("restart-game")) {
       players[0].score = 0;
       players[1].score = 0;
       xBtn.textContent = `${players[0].mark} - ${players[0].score}`;
@@ -600,9 +610,6 @@ function ScreenController() {
       handlerRestart(restartSession);
     }
   });
-
-  // restartSession.addEventListener("click", handlerRestart(restartSession));
-  // restartGame.addEventListener("click", handlerRestart(restartGame));
 
   container.appendChild(scoreBoard);
   container.appendChild(textDisplay);
