@@ -385,6 +385,8 @@ function ScreenController() {
         game.choose("x");
         textDisplay.textContent =
           "X turn. Start the game by choosing one of the grids";
+        btnX.disabled = true;
+        btnO.disabled = true;
       }
 
       if (oBtn) {
@@ -396,10 +398,9 @@ function ScreenController() {
         game.startGame();
         handlerBoardPrint();
         textDisplay.textContent = "O turn";
+        btnX.disabled = true;
+        btnO.disabled = true;
       }
-
-      btnX.disabled = true;
-      btnO.disabled = true;
 
       if (oneBtn) {
         row = 0;
