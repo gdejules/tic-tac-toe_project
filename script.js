@@ -203,6 +203,22 @@ function Gameflow() {
       const moved = board.markGrid(players[0], row, column);
       if (!moved) return;
 
+      const currentBoard = board.displayBoard();
+      let winner = getWinner(currentBoard);
+
+      if (winner !== null) {
+        console.log("X win");
+        players[0].score += 1;
+        displayScore();
+        return;
+      }
+
+      if (!currentBoard.some((row) => row.some((grid) => grid === "0"))) {
+        console.log("Draw");
+        displayScore();
+        return;
+      }
+
       switchPlayer();
       board.displayBoard();
 
@@ -210,32 +226,26 @@ function Gameflow() {
       board.botMarkGrid(players[1]);
 
       switchPlayer();
-      const currentBoard = board.displayBoard();
-      const winner = getWinner(currentBoard);
+      const boardAfterBot = board.displayBoard();
+      winner = getWinner(boardAfterBot);
 
-      // win status checking
-      if (currentBoard.some((row) => row.some((grid) => grid === "0"))) {
+      if (winner !== null) {
         if (winner === "X") {
           console.log("X win");
           players[0].score += 1;
         } else if (winner === "O") {
           console.log("O win");
           players[1].score += 1;
-        } else {
-          console.log(`${getActivePlayer().mark} turn`);
-          console.log("Choose your grid (type 'playRound(row, column)')");
-          return;
         }
+      } else if (
+        !boardAfterBot.some((row) => row.some((grid) => grid === "0"))
+      ) {
+        console.log("Draw");
       } else {
-        if (winner === "X") {
-          console.log("X win");
-          players[0].score += 1;
-        } else if (winner === "O") {
-          console.log("O win");
-          players[1].score += 1;
-        } else {
-          console.log("Draw");
-        }
+        console.log(`${getActivePlayer().mark} turn`);
+        console.log("Choose your grid (type 'playRound(row, column)')");
+        displayScore();
+        return;
       }
     } else {
       const moved = board.markGrid(players[1], row, column);
