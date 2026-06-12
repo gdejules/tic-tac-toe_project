@@ -312,9 +312,26 @@ function ScreenController() {
   textDisplay.className = "text-display";
   const boardDisplay = document.createElement("div");
   boardDisplay.className = "game-board";
+
+  // winner div section to show winner announcement
+  // and start and restart buttons after game over
+  const endOfGameContents = document.createElement("div");
+  endOfGameContents.id = "endgame-contents";
   const winnerDisplay = document.createElement("div");
   winnerDisplay.className = "announcement";
-  winnerDisplay.hidden = true;
+  winnerDisplay.textContent = "winner announced here";
+  const restartBtns = document.createElement("div");
+  restartBtns.className = "restart-buttons";
+  const restartSession = document.createElement("button");
+  restartSession.className = "restart-session";
+  restartSession.textContent = "Restart session";
+  const restartGame = document.createElement("button");
+  restartGame.className = "restart-game";
+  restartGame.textContent = "Restart game";
+  restartBtns.prepend(restartGame);
+  restartBtns.prepend(restartSession);
+  endOfGameContents.appendChild(winnerDisplay);
+  endOfGameContents.appendChild(restartBtns);
 
   // initiate game flow
   const game = Gameflow();
@@ -527,7 +544,7 @@ function ScreenController() {
           button.disabled = true;
         });
         textDisplay.textContent = "Game over";
-        winnerDisplay.hidden = false;
+        endOfGameContents.style.visibility = "visible";
         winnerDisplay.textContent = winner === "X" ? "X win!" : "O win!";
         xBtn.textContent = `${players[0].mark} - ${players[0].score}`;
         oBtn.textContent = `${players[1].mark} - ${players[1].score}`;
@@ -540,7 +557,7 @@ function ScreenController() {
   container.appendChild(scoreBoard);
   container.appendChild(textDisplay);
   container.appendChild(boardDisplay);
-  container.appendChild(winnerDisplay);
+  container.appendChild(endOfGameContents);
 
   return { scoreBoard, textDisplay, boardDisplay, winnerDisplay, updateBoard };
 }
